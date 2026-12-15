@@ -35,7 +35,7 @@ export type Binding<T> = {
 
 --- Binds a reactive value to a Roblox property in one direction.
 --- @param source binding<T> Source binding.
---- @param instance Instance Target Roblox Instance.
+--- @param instance Target Roblox Instance.
 --- @param propertyName string Roblox property name.
 --- @return () -> () Cleanup callback.
 function module.attach<T>(source: Binding<T>, instance: Instance, propertyName: string): () -> ()
@@ -63,7 +63,7 @@ end
 
 --- Binds a reactive value to a Roblox Attribute with optional two-way synchronization.
 --- @param source binding<T> Source binding.
---- @param instance Instance Target Roblox Instance.
+--- @param instance Target Roblox Instance.
 --- @param attributeName string Attribute name.
 --- @param twoWay boolean? Whether external Attribute changes should update the binding.
 --- @return () -> () Cleanup callback.
@@ -113,7 +113,7 @@ end
 
 --- Binds a reactive value to a Roblox property with optional two-way synchronization.
 --- @param source binding<T> Source binding.
---- @param instance Instance Target Roblox Instance.
+--- @param instance Target Roblox Instance.
 --- @param propertyName string Roblox property name.
 --- @param twoWay boolean? Whether external property changes should update the binding.
 --- @return () -> () Cleanup callback.
@@ -155,7 +155,7 @@ end
 --- Creates a derived numeric binding clamped to a range.
 --- @param source binding<number> Source numeric binding.
 --- @param minimum number Minimum output value.
---- @param maximum number Maximum output value.
+--- @param maximum number output value.
 --- @return binding<number> Derived binding.
 function module.clamp(source: Binding<number>, minimum: number, maximum: number): Binding<number>
 	assert(minimum <= maximum, "Reactily binding minimum must not exceed maximum.")
@@ -372,7 +372,7 @@ end
 
 --- Creates a numeric binding rounded to a fixed decimal precision.
 --- @param source binding<number> Source numeric binding.
---- @param precision number Number of decimal places.
+--- @param precision number of decimal places.
 --- @return binding<number> Rounded derived binding.
 function module.round(source: Binding<number>, precision: number): Binding<number>
 	local multiplier = 10 ^ precision

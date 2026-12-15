@@ -9,7 +9,6 @@
 
 local profilerModule = require(script.Parent.Parent.diagnostics.profiler)
 local reactCompatModule = require(script.Parent.Parent.virtual.reactCompat)
-
 local elementModule = require(script.Parent.Parent.virtual.element)
 
 local module = {}

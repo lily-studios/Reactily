@@ -124,7 +124,7 @@ end
 --- Executes a callback with a coroutine-local scheduling priority.
 --- The callback may yield; unrelated threads keep their own priorities.
 --- Supports callbacks that return zero, one, or multiple values.
---- @param priorityValue priority Priority visible to state/render requests.
+--- @param priorityValue priority visible to state/render requests.
 --- @param callback () -> T... Work to execute.
 --- @return T... Callback results.
 function module.runWithPriority<T...>(priorityValue: Priority, callback: () -> T...): T...
@@ -137,7 +137,7 @@ function module.runWithPriority<T...>(priorityValue: Priority, callback: () -> T
 	currentPriorities[thread] = priorityValue
 
 	-- `any` is intentionally localized here because the packed result contains
-	-- pcall's leading success boolean followed by an arbitrary generic type pack.
+	-- pcall leading success boolean followed by an arbitrary generic type pack.
 	local result: any = table.pack(pcall(callback))
 
 	if previous ~= nil then
@@ -253,7 +253,7 @@ function module.new(options: SchedulerOptions?): Scheduler
 			return
 		end
 
-		-- Bound cancelled ids and consumed prefixes without copying the entire
+		-- Bound canceled ids and consumed prefixes without copying the entire
 		-- queue on every frame or cancellation. Each rebuild discards at least
 		-- half of a sufficiently large queue.
 		if queue.last < 64 or queue.last < liveCount * 2 then

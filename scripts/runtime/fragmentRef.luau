@@ -80,7 +80,7 @@ local function collectFocusable(instances: { Instance }): { GuiObject }
 	local visited: { [Instance]: boolean } = {}
 
 	--- Recursively visits an instance and its descendants.
-	--- @param instance Instance Current instance to inspect.
+	--- @param instance Current instance to inspect.
 	local function visit(instance: Instance)
 		if visited[instance] then
 			return

@@ -39,7 +39,7 @@ end
 --————————————————————————————————————————————————————————————————————--
 
 --- Validates a string maximum length.
---- @param maximum number Maximum number of characters.
+--- @param maximum number of characters.
 --- @param message string? Custom validation message.
 --- @return validator<string> String validator.
 function module.maxLength(maximum: number, message: string?): Validator<string>
@@ -90,7 +90,7 @@ end
 
 --- Validates a numeric range inclusively.
 --- @param minimum number Minimum allowed value.
---- @param maximum number Maximum allowed value.
+--- @param maximum number allowed value.
 --- @param message string? Custom validation message.
 --- @return validator<number> Range validator.
 function module.range(minimum: number, maximum: number, message: string?): Validator<number>
@@ -124,5 +124,4 @@ function module.required(message: string?): Validator<any>
 end
 
 --————————————————————————————————————————————————————————————————————--
-
 return module
